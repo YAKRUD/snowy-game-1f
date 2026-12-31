@@ -1,0 +1,15 @@
+/* Every anchor uses the same 960x540 rectangle as the rendered scene. */
+.menu-artboard{position:absolute;isolation:isolate;container-type:inline-size}
+.menu-artboard>.scene-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.menu-artboard .hotspot{top:34%;height:42%;width:26%;padding-bottom:0}
+.menu-artboard .spot-workshop{left:10%;}.menu-artboard .spot-catch{left:39%;top:24%;height:52%;width:22%}.menu-artboard .spot-corridor{left:66%;width:25%}
+.menu-artboard .tv-hotspot{left:61%;top:82%;width:15%;height:17%;align-items:flex-end}
+.menu-artboard .scene-invitation{top:5%;width:90%}
+@media(pointer:coarse),(max-height:600px){
+ .menu-artboard .place-label{min-height:44px;padding:5px 9px;font-size:clamp(12px,2.5cqw,15px);gap:5px;white-space:nowrap}
+ .menu-artboard .place-label svg{width:16px;height:16px;flex:none}
+ .menu-artboard .tv-hotspot{left:59%;top:82%;width:20%;height:17%;justify-content:center}
+ .menu-artboard .tv-hotspot>span{min-height:44px;padding:4px 8px;font-size:clamp(12px,2.2cqw,14px);white-space:nowrap}
+ .menu-artboard .scene-invitation>span{font-size:clamp(6px,1.7cqw,10px)}
+ .menu-artboard .scene-invitation small{font-size:clamp(10px,2.3cqw,13px);margin-top:3px}
+}

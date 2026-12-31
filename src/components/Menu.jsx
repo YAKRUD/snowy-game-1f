@@ -1,0 +1,18 @@
+import React from 'react';
+import {ArrowUpRight,Check,Lock,MonitorPlay,MousePointer2,Keyboard,Clock3} from 'lucide-react';
+import MenuScene from './MenuScene.jsx';
+import PixelIcon from './PixelIcon.jsx';
+import {games} from '../content.js';
+import {isUnlocked} from '../domain.js';
+export default function Menu({progress,onChoose,onBonus,ready}){
+ const done=games.filter(g=>progress.games[g.id]?.completed).length,unlocked=isUnlocked(progress);
+ return <>
+ <section className="hero-copy"><div className="eyebrow"><span/> МАЛЕНЬКОЕ НОВОГОДНЕЕ ПРИКЛЮЧЕНИЕ</div><h1>Снежные <em>истории</em><span className="title-star">✦</span></h1><p>Три игры. Немного волшебства. И ты — главный помощник Деда Мороза.</p></section>
+ <section className="courtyard-frame" aria-label="Выбор игры во дворе"><div className="frame-top"><span><i/> УСАДЬБА ДЕДА МОРОЗА</span><span>СЕВЕРНЫЙ ПОЛЮС · 23:58</span></div><MenuScene unlocked={unlocked}><div className="scene-invitation"><span>ДОБРО ПОЖАЛОВАТЬ В СКАЗКУ</span><small>Нажми на ёлку, мастерскую или дом</small></div>
+ {games.map((g,i)=><button disabled={!ready} key={g.id} className={`hotspot spot-${g.id}`} onClick={()=>onChoose(g.id)} aria-label={`Играть: ${g.name}`}><span className="hotspot-region"/><span className="place-label"><small>0{i+1}</small>{g.id==='catch'?'Ёлка':g.id==='workshop'?'Мастерская':'Дом'}{progress.games[g.id]?.completed?<Check size={14}/>:<ArrowUpRight size={14}/>}</span></button>)}
+ <button className={`tv-hotspot ${unlocked?'unlocked':''}`} onClick={onBonus} aria-label={unlocked?'Смотреть новогодний сюрприз':'Как открыть новогодний сюрприз'}><span>{unlocked?<MonitorPlay size={13}/>:<Lock size={11}/>} Сюрприз</span></button><div className="stage-caption"><span className="live-dot"/> Здесь начинается волшебство</div></MenuScene><div className="frame-bottom"><span><MousePointer2 size={14}/> Выбирай любую игру — порядок не важен</span><span className="age-mini">9+</span></div></section>
+ <div className="section-heading"><h2>Поможем празднику случиться?</h2><span>ТРИ МАЛЕНЬКИЕ МИССИИ</span></div>
+ <section className="game-cards" aria-label="Мини-игры">{games.map((g,i)=><button key={g.id} disabled={!ready} className={`game-card card-${g.id}`} onClick={()=>onChoose(g.id)}><div className="card-top"><span className="card-number">0{i+1} / {g.tag}</span>{progress.games[g.id]?.completed?<span className="complete-tag"><Check size={12}/> Пройдено</span>:<ArrowUpRight className="card-arrow" size={18}/>}</div><div className="card-main"><div className="card-art"><PixelIcon type={g.id} size={76}/></div><div><h3>{g.name}</h3><p>{g.description}</p></div></div><div className="card-meta"><span><Clock3 size={13}/>{g.time}</span><span>{g.keys==='Мышь'?<MousePointer2 size={13}/>:<Keyboard size={13}/>} {g.keys}</span><span className="card-play">Играть <span>→</span></span></div></button>)}</section>
+ <section className={`bonus-strip ${unlocked?'unlocked':''}`}><div className="bonus-icon"><PixelIcon type="tv" size={65}/></div><div className="bonus-copy"><div className="bonus-title">В конце — ещё немного чуда {unlocked?<span>ОТКРЫТО</span>:<Lock size={13}/>}</div><p>{unlocked?'Все истории собраны. Твой новогодний сюрприз ждёт!':'Пройди все три игры, и волшебный телевизор покажет тебе сюрприз.'}</p></div><div className="progress-display"><div className="progress-squares">{games.map(g=><span key={g.id} className={progress.games[g.id]?.completed?'filled':''}>{progress.games[g.id]?.completed&&<Check size={12}/>}</span>)}</div><span>{done} из 3 историй</span></div><button onClick={onBonus} className="bonus-button">{unlocked?<MonitorPlay size={17}/>:<Lock size={16}/>} {unlocked?'Смотреть':'Сюрприз ждёт'}</button></section>
+ </>;
+}

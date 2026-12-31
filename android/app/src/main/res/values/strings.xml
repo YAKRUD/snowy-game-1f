@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Снежные истории</string>
+    <string name="title_activity_main">Снежные истории</string>
+    <string name="package_name">ru.snowystories.game</string>
+    <string name="custom_url_scheme">ru.snowystories.game</string>
+</resources>

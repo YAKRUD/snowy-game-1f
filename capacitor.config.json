@@ -1,0 +1,7 @@
+{
+  "appId": "ru.snowystories.game",
+  "appName": "Снежные истории",
+  "webDir": "dist",
+  "android": {"backgroundColor": "#101c2e", "allowMixedContent": false},
+  "server": {"androidScheme": "https"}
+}
